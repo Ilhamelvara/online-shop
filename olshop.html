@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopeeClone - Belanja Online Murah & Terpercaya</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+        }
+        
+        /* Header Colors */
+        .header-bg {
+            background: linear-gradient(-180deg,#f53d2d,#f63);
+        }
+        
+        .category-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .product-card {
+            transition: all 0.3s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+        
+        /* Carousel */
+        .carousel {
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+        }
+        
+        .carousel-item {
+            scroll-snap-align: start;
+            flex-shrink: 0;
+        }
+        
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+        
+        /* Badge */
+        .badge {
+            background: linear-gradient(90deg,#ff424f,#ff7c32);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .search-bar {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Header -->
+    <header class="header-bg text-white">
+        <div class="container mx-auto px-4 py-3">
+            <!-- Top Header -->
+            <div class="flex items-center justify-between mb-4">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <div class="text-2xl font-bold mr-2">🛒</div>
+                    <span class="text-xl font-bold">ShopeeClone</span>
+                </div>
+
+                <!-- Search Bar -->
+                <div class="flex-1 mx-4">
+                    <div class="relative search-bar">
+                        <input 
+                            type="text" 
+                            placeholder="Cari produk, brand, dan kategori..." 
+                            class="w-full px-4 py-2 rounded-md text-gray-800 focus:outline-none focus:ring-2 focus:ring-orange-500"
+                        >
+                        <button class="absolute right-2 top-1/2 transform -translate-y-1/2 bg-orange-500 text-white px-4 py-1 rounded-md hover:bg-orange-600">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- User Actions -->
+                <div class="flex items-center space-x-6">
+                    <div class="flex items-center hover:text-orange-200 cursor-pointer">
+                        <i class="fas fa-shopping-cart text-xl mr-1"></i>
+                        <span>Keranjang</span>
+                    </div>
+                    <div class="flex items-center hover:text-orange-200 cursor-pointer">
+                        <i class="fas fa-user text-xl mr-1"></i>
+                        <span>Login/Daftar</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="flex items-center justify-between">
+                <div class="flex items-center space-x-6">
+                    <a href="#" class="hover:text-orange-200">Semua Kategori</a>
+                    <a href="#" class="hover:text-orange-200">Flash Sale</a>
+                    <a href="#" class="hover:text-orange-200">Super Deal</a>
+                    <a href="#" class="hover:text-orange-200">Voucher</a>
+                    <a href="#" class="hover:text-orange-200">Elektronik</a>
+                    <a href="#" class="hover:text-orange-200">Fashion</a>
+                    <a href="#" class="hover:text-orange-200">Rumah Tangga</a>
+                </div>
+                <div class="text-sm">
+                    <a href="#" class="hover:text-orange-200">Download App</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-6">
+        <!-- Banner Carousel -->
+        <div class="relative overflow-hidden rounded-lg mb-8">
+            <div class="carousel flex overflow-x-auto snap-x snap-mandatory">
+                <div class="carousel-item w-full flex-shrink-0">
+                    <img src="https://placehold.co/1200x400" alt="Promo spesial akhir tahun - Diskon hingga 90% untuk berbagai produk elektronik dan fashion" class="w-full h-80 object-cover rounded-lg">
+                </div>
+                <div class="carousel-item w-full flex-shrink-0">
+                    <img src="https://placehold.co/1200x400" alt="Flash sale hari ini - Harga terbaik untuk smartphone, laptop, dan gadget terbaru" class="w-full h-80 object-cover rounded-lg">
+                </div>
+                <div class="carousel-item w-full flex-shrink-0">
+                    <img src="https://placehold.co/1200x400" alt="Gratis ongkir seluruh Indonesia - Belanja lebih hemat dengan promo free shipping" class="w-full h-80 object-cover rounded-lg">
+                </div>
+            </div>
+        </div>
+
+        <!-- Categories Section -->
+        <section class="mb-8 animate-fade-in">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">Kategori Populer</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-4">
+                <!-- Category Cards -->
+                <div class="category-card bg-white p-4 rounded-lg shadow-sm text-center cursor-pointer transition-all">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-2">
+                        <i class="fas fa-mobile-alt text-blue-600 text-2xl"></i>
+                    </div>
+                    <p class="text-sm font-medium">Elektronik</p>
+                </div>
+                
+                <div class="category-card bg-white p-4 rounded-lg shadow-sm text-center cursor-pointer transition-all">
+                    <div class="w-16 h-16 bg-pink-100 rounded-full flex items-center justify-center mx-auto mb-2">
+                        <i class="fas fa-tshirt text-pink-600 text-2xl"></i>
+                    </div>
+                    <p class="text-sm font-medium">Fashion</p>
+                </div>
+                
+                <div class="category-card bg-white p-4 rounded-lg shadow-sm text-center cursor-pointer transition-all">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-2">
+                        <i class="fas fa-home text-green-600 text-2xl"></i>
+                    </div>
+                    <p class="text-sm font-medium">Rumah Tangga</p>
+                </div>
+                
+                <div class="category-card bg-white p-4 rounded-lg shadow-sm text-center cursor-pointer transition-all">
+                    <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-2">
+                        <i class="fas fa-utensils text-yellow-600 text-2xl"></i>
+                    </div>
+                    <p class="text-sm font-medium">Makanan</p>
+                </div>
+                
+                <div class="category-card bg-white p-4 rounded-lg shadow-sm text-center cursor-pointer transition-all">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-2">
+                        <i class="fas fa-heart text-purple-600 text-2xl"></i>
+                    </div>
+                    <p class="text-sm font-medium">Kecantikan</p>
+                </div>
+                
+                <div class="category-card bg-white p-4 rounded-lg shadow-sm text-center cursor-pointer transition-all">
+                    <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-2">
+                        <i class="fas fa-gamepad text-red-600 text-2xl"></i>
+                    </div>
+                    <p class="text-sm font-medium">Game</p>
+                </div>
+                
+                <div class="category-card bg-white p-4 rounded-lg shadow-sm text-center cursor-pointer transition-all">
+                    <div class="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-2">
+                        <i class="fas fa-baby text-indigo-600 text-2xl"></i>
+                    </div>
+                    <p class="text-sm font-medium">Bayi & Anak</p>
+                </div>
+                
+                <div class="category-card bg-white p-4 rounded-lg shadow-sm text-center cursor-pointer transition-all">
+                    <div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-2">
+                        <i class="fas fa-ellipsis-h text-gray-600 text-2xl"></i>
+                    </div>
+                    <p class="text-sm font-medium">Lainnya</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Flash Sale Section -->
+        <section class="bg-white rounded-lg shadow-sm p-4 mb-8 animate-fade-in">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-2xl font-bold text-gray-800">Flash Sale</h2>
+                <div class="flex items-center space-x-2 text-orange-500">
+                    <span class="font-medium">Berakhir dalam</span>
+                    <div class="bg-gray-800 text-white px-2 py-1 rounded text-sm font-mono">02:15:33</div>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                <!-- Flash Sale Products -->
+                <div class="product-card bg-white p-3 rounded-lg border border-gray-100 cursor-pointer">
+                    <img src="https://placehold.co/200x200" alt="Smartphone Android terbaru dengan kamera 108MP dan baterai 5000mAh" class="w-full h-40 object-cover rounded mb-2">
+                    <div class="badge text-white text-xs px-2 py-1 rounded-full inline-block mb-2">40%</div>
+                    <h3 class="font-medium text-sm mb-2 line-clamp-2">Smartphone Android 8/256GB</h3>
+                    <div class="flex items-center space-x-1 mb-1">
+                        <span class="text-orange-500 font-bold text-lg">Rp 2.499.000</span>
+                    </div>
+                    <div class="text-gray-400 text-sm line-through">Rp 4.199.000</div>
+                </div>
+                
+                <div class="product-card bg-white p-3 rounded-lg border border-gray-100 cursor-pointer">
+                    <img src="https://placehold.co/200x200" alt="Headphone wireless dengan noise cancellation dan baterai tahan 30 jam" class="w-full h-40 object-cover rounded mb-2">
+                    <div class="badge text-white text-xs px-2 py-1 rounded-full inline-block mb-2">55%</div>
+                    <h3 class="font-medium text-sm mb-2 line-clamp-2">Headphone Wireless NC</h3>
+                    <div class="flex items-center space-x-1 mb-1">
+                        <span class="text-orange-500 font-bold text-lg">Rp 899.000</span>
+                    </div>
+                    <div class="text-gray-400 text-sm line-through">Rp 1.999.000</div>
+                </div>
+                
+                <div class="product-card bg-white p-3 rounded-lg border border-gray-100 cursor-pointer">
+                    <img src="https://placehold.co/200x200" alt="Sepatu running dengan teknologi cushioning untuk kenyamanan maksimal" class="w-full h-40 object-cover rounded mb-2">
+                    <div class="badge text-white text-xs px-2 py-1 rounded-full inline-block mb-2">60%</div>
+                    <h3 class="font-medium text-sm mb-2 line-clamp-2">Sepatu Running Premium</h3>
+                    <div class="flex items-center space-x-1 mb-1">
+                        <span class="text-orange-500 font-bold text-lg">Rp 399.000</span>
+                    </div>
+                    <div class="text-gray-400 text-sm line-through">Rp 999.000</div>
+                </div>
+                
+                <div class="product-card bg-white p-3 rounded-lg border border-gray-100 cursor-pointer">
+                    <img src="https://placehold.co/200x200" alt="Smartwatch dengan monitor detak jantung dan GPS built-in" class="w-full h-40 object-cover rounded mb-2">
+                    <div class="badge text-white text-xs px-2 py-1 rounded-full inline-block mb-2">45%</div>
+                    <h3 class="font-medium text-sm mb-2 line-clamp-2">Smartwatch Fitness</h3>
+                    <div class="flex items-center space-x-1 mb-1">
+                        <span class="text-orange-500 font-bold text-lg">Rp 649.000</span>
+                    </div>
+                    <div class="text-gray-400 text-sm line-through">Rp 1.199.000</div>
+                </div>
+                
+                <div class="product-card bg-white p-3 rounded-lg border border-gray-100 cursor-pointer">
+                    <img src="https://placehold.co/200x200" alt="Kamera mirrorless dengan sensor full-frame dan lensa kit" class="w-full h-40 object-cover rounded mb-2">
+                    <div class="badge text-white text-xs px-2 py-1 rounded-full inline-block mb-2">35%</div>
+                    <h3 class="font-medium text-sm mb-2 line-clamp-2">Kamera Mirrorless</h3>
+                    <div class="flex items-center space-x-1 mb-1">
+                        <span class="text-orange-500 font-bold text-lg">Rp 7.999.000</span>
+                    </div>
+                    <div class="text-gray-400 text-sm line-through">Rp 12.299.000</div>
+                </div>
+                
+                <div class="product-card bg-white p-3 rounded-lg border border-gray-100 cursor-pointer">
+                    <img src="https://placehold.co/200x200" alt="Speaker Bluetooth portable dengan sound quality jernih dan bass kuat" class="w-full h-40 object-cover rounded mb-2">
+                    <div class="badge text-white text-xs px-2 py-1 rounded-full inline-block mb-2">50%</div>
+                    <h3 class="font-medium text-sm mb-2 line-clamp-2">Speaker Bluetooth</h3>
+                    <div class="flex items-center space-x-1 mb-1">
+                        <span class="text-orange-500 font-bold text-lg">Rp 499.000</span>
+                    </div>
+                    <div class="text-gray-400 text-sm line-through">Rp 999.000</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Products -->
+        <section class="mb-8 animate-fade-in">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">Produk Terpopuler</h2>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+                <!-- Popular Products -->
+                <div class="product-card bg-white p-3 rounded-lg shadow-sm cursor-pointer">
+                    <img src="https://placehold.co/200x200" alt="Laptop gaming dengan processor Intel i7 dan graphics card RTX 3060" class="w-full h-40 object-cover rounded mb-2">
+                    <h3 class="font-medium text-sm mb-2 line-clamp-2">Laptop Gaming i7 RTX 3060</h3>
+                    <div class="flex items-center space-x-1 mb-1">
+                        <span class="text-orange-500 font-bold text-lg">Rp 14.999.000</span>
+                    </div>
+                    <div class="text-green-600 text-sm">Terjual 2.3rb+</div>
+                </div>
+                
+                <div class="product-card bg-white p-3 rounded-lg shadow-sm cursor-pointer">
+                    <img src="https://placehold.co/200x200" alt="Air purifier dengan filter HEPA dan sensor kualitas udara" class="w-full h-40 object-cover rounded mb-2">
+                    <h3 class="font-medium text-sm mb-2 line-clamp-2">Air Purifier HEPA</h3>
+                    <div class="flex items-center space-x-1 mb-1">
+                        <span class="text-orange-500 font-bold text-lg">Rp 1.299.000</span>
+                    </div>
+                    <div class="text-green-600 text-sm">Terjual 1.8rb+</div>
+                </div>
+                
+                <div class="product-card bg-white p-3 rounded-lg shadow-sm cursor-pointer">
+                    <img src="https://placehold.co/200x200" alt="Tas ransel waterproof dengan banyak compartment untuk traveling" class="w-full h-40 object-cover rounded mb-2">
+                    <h3 class="font-medium text-sm mb-2 line-clamp-2">Tas Ransel Travel</h3>
+                    <div class="flex items-center space-x-1 mb-1">
+                        <span class="text-orange-500 font-bold text-lg">Rp 299.000</span>
+                    </div>
+                    <div class="text-green-600 text-sm">Terjual 5.1rb+</div>
+                </div>
+                
+                <div class="product-card bg-white p-3 rounded-lg shadow-sm cursor-pointer">
+                    <img src="https://placehold.co/200x200" alt="Smart TV 55 inch dengan resolusi 4K dan smart features" class="w-full h-40 object-cover rounded mb-2">
+                    <h3 class="font-medium text-sm mb-2 line-clamp-2">Smart TV 55" 4K UHD</h3>
+                    <div class="flex items-center space-x-1 mb-1">
+                        <span class="text-orange-500 font-bold text-lg">Rp 5.499.000</span>
+                    </div>
+                    <div class="text-green-600 text-sm">Terjual 3.7rb+</div>
+                </div>
+                
+                <div class="product-card bg-white p-3 rounded-lg shadow-sm cursor-pointer">
+                    <img src="https://placehold.co/200x200" alt="Set peralatan masak stainless steel dengan 15 piece lengkap" class="w-full h-40 object-cover rounded mb-2">
+                    <h3 class="font-medium text-sm mb-2 line-clamp-2">Set Peralatan Masak</h3>
+                    <div class="flex items-center space-x-1 mb-1">
+                        <span class="text-orange-500 font-bold text-lg">Rp 899.000</span>
+                    </div>
+                    <div class="text-green-600 text-sm">Terjual 4.2rb+</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Special Offers -->
+        <section class="mb-8 animate-fade-in">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">Penawaran Spesial</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="bg-gradient-to-r from-pink-500 to-purple-600 rounded-lg p-6 text-white">
+                    <h3 class="text-xl font-bold mb-2">Gratis Ongkir</h3>
+                    <p class="mb-4">Min. belanja Rp 100.000 untuk gratis ongkir ke seluruh Indonesia</p>
+                    <button class="bg-white text-pink-600 px-4 py-2 rounded-md font-medium hover:bg-gray-100">
+                        Belanja Sekarang
+                    </button>
+                </div>
+                <div class="bg-gradient-to-r from-blue-500 to-cyan-600 rounded-lg p-6 text-white">
+                    <h3 class="text-xl font-bold mb-2">Cashback 20%</h3>
+                    <p class="mb-4">Dapatkan cashback hingga 20% untuk pembelian pertama</p>
+                    <button class="bg-white text-blue-600 px-4 py-2 rounded-md font-medium hover:bg-gray-100">
+                        Klaim Sekarang
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Company Info -->
+                <div>
+                    <h3 class="text-lg font-bold mb-4">ShopeeClone</h3>
+                    <p class="text-gray-400 mb-4">Platform e-commerce terpercaya untuk semua kebutuhan belanja online Anda.</p>
+                    <div class="flex space-x-4">
+                        <i class="fab fa-facebook text-2xl hover:text-blue-400 cursor-pointer"></i>
+                        <i class="fab fa-instagram text-2xl hover:text-pink-400 cursor-pointer"></i>
+                        <i class="fab fa-twitter text-2xl hover:text-blue-400 cursor-pointer"></i>
+                        <i class="fab fa-youtube text-2xl hover:text-red-400 cursor-pointer"></i>
+                    </div>
+                </div>
+
+                <!-- Customer Service -->
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Layanan Pelanggan</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li class="hover:text-white cursor-pointer">Pusat Bantuan</li>
+                        <li class="hover:text-white cursor-pointer">Cara Pembelian</li>
+                        <li class="hover:text-white cursor-pointer">Pengembalian</li>
+                        <li class="hover:text-white cursor-pointer">Hubungi Kami</li>
+                    </ul>
+                </div>
+
+                <!-- About Us -->
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Tentang Kami</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li class="hover:text-white cursor-pointer">Tentang ShopeeClone</li>
+                        <li class="hover:text-white cursor-pointer">Karir</li>
+                        <li class="hover:text-white cursor-pointer">Blog</li>
+                        <li class="hover:text-white cursor-pointer">Kebijakan Privasi</li>
+                    </ul>
+                </div>
+
+                <!-- Payment Methods -->
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Metode Pembayaran</h3>
+                    <div class="grid grid-cols-3 gap-2 mb-4">
+                        <div class="bg-white p-2 rounded">
+                            <i class="fab fa-cc-visa text-2xl text-blue-600"></i>
+                        </div>
+                        <div class="bg-white p-2 rounded">
+                            <i class="fab fa-cc-mastercard text-2xl text-red-600"></i>
+                        </div>
+                        <div class="bg-white p-2 rounded">
+                            <i class="fab fa-cc-paypal text-2xl text-blue-400"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-400">Download Aplikasi Kami</p>
+                    <div class="flex space-x-2 mt-2">
+                        <img src="https://placehold.co/120x40" alt="Download aplikasi ShopeeClone di Google Play Store" class="h-10 cursor-pointer">
+                        <img src="https://placehold.co/120x40" alt="Download aplikasi ShopeeClone di Apple App Store" class="h-10 cursor-pointer">
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>© 2024 ShopeeClone. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple carousel functionality
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.carousel-item');
+        const totalSlides = slides.length;
+
+        function showSlide(index) {
+            const carousel = document.querySelector('.carousel');
+            carousel.scrollTo({
+                left: index * carousel.offsetWidth,
+                behavior: 'smooth'
+            });
+            currentSlide = index;
+        }
+
+        // Auto slide
+        setInterval(() => {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            showSlide(currentSlide);
+        }, 5000);
+
+        // Product hover effect
+        const productCards = document.querySelectorAll('.product-card');
+        productCards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-4px)';
+                card.style.boxShadow = '0 8px 20px rgba(0,0,0,0.12)';
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+                card.style.boxShadow = '';
+            });
+        });
+
+        // Search functionality
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                alert('Mencari: ' + searchInput.value);
+            }
+        });
+    </script>
+</body>
+</html>
